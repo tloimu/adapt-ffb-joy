@@ -233,7 +233,7 @@ void FlushDebugBuffer(void)
 	debug_buffer_used = 0;
 
 	// Select the Serial Tx Endpoint
-	Endpoint_SelectEndpoint(CDC1_TX_EPNUM);
+	Endpoint_SelectEndpoint(ENDPOINT_DIR_IN | CDC1_TX_EPNUM);
 
 	// Write the String to the Endpoint
 	Endpoint_Write_Stream_LE(&debug_buffer, len, NULL);

@@ -117,7 +117,7 @@ OBJDIR = .
 
 
 # Path to the LUFA library
-LUFA_PATH = LUFA-120219
+LUFA_PATH = LUFA-210130/LUFA
 
 
 # LUFA library compile-time options and predefined tokens
@@ -128,8 +128,8 @@ LUFA_OPTS += -D USE_FLASH_DESCRIPTORS
 LUFA_OPTS += -D USE_STATIC_OPTIONS="(USB_DEVICE_OPT_FULLSPEED | USB_OPT_REG_ENABLED | USB_OPT_AUTO_PLL)"
 
 
-# Create the LUFA source path variables by including the LUFA root makefile
-include $(LUFA_PATH)/LUFA/makefile
+# Create the LUFA source path variables by including the LUFA SOURCES module (lufa-sources.mk)
+include $(LUFA_PATH)/Build/LUFA/lufa-sources.mk
 
 
 # List C source files here. (C dependencies are automatically generated.)
@@ -175,7 +175,7 @@ DEBUG = dwarf-2
 #     Each directory must be seperated by a space.
 #     Use forward slashes for directory separators.
 #     For a directory that has spaces, enclose it in quotes.
-EXTRAINCDIRS = $(LUFA_PATH)/
+EXTRAINCDIRS = LUFA-210130/
 
 
 # Compiler flag to set the C Standard level.

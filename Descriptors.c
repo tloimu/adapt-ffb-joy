@@ -1493,7 +1493,7 @@ const USB_Descriptor_Device_t PROGMEM DeviceDescriptorJoystick =
 {
 	.Header                 = {.Size = sizeof(USB_Descriptor_Device_t), .Type = DTYPE_Device},
 
-	.USBSpecification       = VERSION_BCD(01.10),
+	.USBSpecification       = VERSION_BCD(1,1,0),
 
 #ifdef ENABLE_JOYSTICK_SERIAL
 	.Class                  = USB_CSCP_IADDeviceClass,
@@ -1514,7 +1514,7 @@ const USB_Descriptor_Device_t PROGMEM DeviceDescriptorJoystick =
 #else
 	.ProductID              = 0x2056,	// WAS 0x2043
 #endif // ENABLE_JOYSTICK_SERIAL
-	.ReleaseNumber          = VERSION_BCD(00.01),
+	.ReleaseNumber          = VERSION_BCD(0,0,1),
 
 	.ManufacturerStrIndex   = 0x01,
 	.ProductStrIndex        = 0x02,
@@ -1527,7 +1527,7 @@ const USB_Descriptor_Device_t PROGMEM DeviceDescriptorWheel =
 {
 	.Header                 = {.Size = sizeof(USB_Descriptor_Device_t), .Type = DTYPE_Device},
 
-	.USBSpecification       = VERSION_BCD(01.10),
+	.USBSpecification       = VERSION_BCD(1,1,0),
 
 #ifdef ENABLE_JOYSTICK_SERIAL
 	.Class                  = USB_CSCP_IADDeviceClass,
@@ -1548,7 +1548,7 @@ const USB_Descriptor_Device_t PROGMEM DeviceDescriptorWheel =
 #else
 	.ProductID              = 0x204E,	// WAS 0x2043
 #endif // ENABLE_JOYSTICK_SERIAL
-	.ReleaseNumber          = VERSION_BCD(00.01),
+	.ReleaseNumber          = VERSION_BCD(0,0,1),
 
 	.ManufacturerStrIndex   = 0x01,
 	.ProductStrIndex        = 0x02,
@@ -1606,7 +1606,7 @@ const USB_Descriptor_Configuration_t PROGMEM ConfigurationDescriptor =
 		{
 			.Header                 = {.Size = sizeof(USB_HID_Descriptor_HID_t), .Type = HID_DTYPE_HID},
 
-			.HIDSpec                = VERSION_BCD(01.11),
+			.HIDSpec                = VERSION_BCD(1,1,1),
 			.CountryCode            = 0x00,
 			.TotalReportDescriptors = 1,
 			.HIDReportType          = HID_DTYPE_Report,
@@ -1669,15 +1669,15 @@ const USB_Descriptor_Configuration_t PROGMEM ConfigurationDescriptor =
 
 	.CDC1_Functional_Header =
 		{
-			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalHeader_t), .Type = DTYPE_CSInterface},
+			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalHeader_t), .Type = CDC_DTYPE_CSInterface},
 			.Subtype                = CDC_DSUBTYPE_CSInterface_Header,
 
-			.CDCSpecification       = VERSION_BCD(01.10),
+			.CDCSpecification       = VERSION_BCD(1,1,0),
 		},
 
 	.CDC1_Functional_ACM =
 		{
-			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalACM_t), .Type = DTYPE_CSInterface},
+			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalACM_t), .Type = CDC_DTYPE_CSInterface},
 			.Subtype                = CDC_DSUBTYPE_CSInterface_ACM,
 
 			.Capabilities           = 0x06,
@@ -1685,7 +1685,7 @@ const USB_Descriptor_Configuration_t PROGMEM ConfigurationDescriptor =
 
 	.CDC1_Functional_Union =
 		{
-			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalUnion_t), .Type = DTYPE_CSInterface},
+			.Header                 = {.Size = sizeof(USB_CDC_Descriptor_FunctionalUnion_t), .Type = CDC_DTYPE_CSInterface},
 			.Subtype                = CDC_DSUBTYPE_CSInterface_Union,
 
 			.MasterInterfaceNumber  = 1,
@@ -1787,7 +1787,7 @@ const USB_Descriptor_String_t PROGMEM ProductStringWheel =
  *  USB host.
  */
 uint16_t CALLBACK_USB_GetDescriptor(const uint16_t wValue,
-                                    const uint8_t wIndex,
+                                    const uint16_t wIndex,
                                     const void** const DescriptorAddress)
 {
 	const uint8_t  DescriptorType   = (wValue >> 8);
@@ -1868,7 +1868,7 @@ uint16_t CALLBACK_USB_GetDescriptor(const uint16_t wValue,
 	}
 
 	LogBinary(&DescriptorNumber, 1);
-	LogBinaryLf(&wIndex, 1);
+	LogBinaryLf(&wIndex, 2);
 
 	*DescriptorAddress = Address;
 	return Size;
