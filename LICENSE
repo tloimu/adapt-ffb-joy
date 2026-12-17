@@ -1,0 +1,43 @@
+Adapt-FFB-Joy - LICENSE (software only)
+
+DISTRIBUTION
+ Firmware (.hex) and complete corresponding source: 
+	GPLv2, full text in COPYING
+ Microsoft .inf files should be distributed under their own terms
+
+FIRST PARTY MODULES
+Code developed in this project is generally licensed with the following 
+notice, which is understood to be compatible with GPLv2. It is intended that
+any future development also applies these terms.
+
+  Copyright YEAR NAME
+  
+  Permission to use, copy, modify, distribute, and sell this
+  software and its documentation for any purpose is hereby granted
+  without fee, provided that the above copyright notice appear in
+  all copies and that both that the copyright notice and this
+  permission notice and warranty disclaimer appear in supporting
+  documentation, and that the name of the author not be used in
+  advertising or publicity pertaining to distribution of the
+  software without specific, written prior permission.
+
+  The author disclaim all warranties with regard to this
+  software, including all implied warranties of merchantability
+  and fitness.  In no event shall the author be liable for any
+  special, indirect or consequential damages or any damages
+  whatsoever resulting from loss of use, data or profits, whether
+  in an action of contract, negligence or other tortious action,
+  arising out of or in connection with the use or performance of
+  this software.
+
+PARTS
+ First-party modules (main.c/.h, Descriptors.c/.h, debug.c/.h, ffb.c/.h,
+   ffb-pro.c, Joystick.c): notice above (MIT-family, HPND-sell-variant).
+   Joystick.h, ffb-wheel.c/.h: MIT;
+   ffb-pro.h: no header (Saku Kekkonen 2014, Ed Wilkinson 2023; no express grant)
+ LUFA: HPND (MIT-style); notice at LUFA-*/LUFA/License.txt.
+ 3DPVert-derived (3DPmain.c, 3DPro.c/.h, 3DProasm.S, includes.h,
+   usb_hid.h, marked blocks of Joystick.c): GPLv2, full text in COPYING
+ LUFA DualVirtualSerial*.inf: MS-LPL (Microsoft DDK sample, no explicit
+   grant); host-side driver files, not firmware; notice retained.
+
