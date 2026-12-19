@@ -134,19 +134,19 @@ void EVENT_USB_Device_ConfigurationChanged(void)
 	bool ConfigSuccess = true;
 
 	/* Setup HID Report Endpoint */
-	ConfigSuccess &= Endpoint_ConfigureEndpoint(ENDPOINT_DIR_IN | JOYSTICK_EPNUM, EP_TYPE_INTERRUPT,
-	                                            JOYSTICK_EPSIZE, 1);
+	ConfigSuccess &= Endpoint_ConfigureEndpoint(JOYSTICK_EPNUM, EP_TYPE_INTERRUPT, ENDPOINT_DIR_IN,
+	                                            JOYSTICK_EPSIZE, ENDPOINT_BANK_SINGLE);
 
-	ConfigSuccess &= Endpoint_ConfigureEndpoint(ENDPOINT_DIR_OUT | FFB_EPNUM, EP_TYPE_INTERRUPT,
-	                                            FFB_EPSIZE, 1);
+	ConfigSuccess &= Endpoint_ConfigureEndpoint(FFB_EPNUM, EP_TYPE_INTERRUPT, ENDPOINT_DIR_OUT,
+	                                            FFB_EPSIZE, ENDPOINT_BANK_SINGLE);
 #ifdef ENABLE_JOYSTICK_SERIAL
 	/* Setup first CDC Interface's Endpoints */
-	ConfigSuccess &= Endpoint_ConfigureEndpoint(ENDPOINT_DIR_IN | CDC1_TX_EPNUM, EP_TYPE_BULK,
-	                                            CDC_TXRX_EPSIZE, 1);
-	ConfigSuccess &= Endpoint_ConfigureEndpoint(ENDPOINT_DIR_OUT | CDC1_RX_EPNUM, EP_TYPE_BULK,
-	                                            CDC_TXRX_EPSIZE, 1);
-	ConfigSuccess &= Endpoint_ConfigureEndpoint(ENDPOINT_DIR_IN | CDC1_NOTIFICATION_EPNUM, EP_TYPE_INTERRUPT,
-	                                            CDC_NOTIFICATION_EPSIZE, 1);
+	ConfigSuccess &= Endpoint_ConfigureEndpoint(CDC1_TX_EPNUM, EP_TYPE_BULK, ENDPOINT_DIR_IN,
+	                                            CDC_TXRX_EPSIZE, ENDPOINT_BANK_SINGLE);
+	ConfigSuccess &= Endpoint_ConfigureEndpoint(CDC1_RX_EPNUM, EP_TYPE_BULK, ENDPOINT_DIR_OUT,
+	                                            CDC_TXRX_EPSIZE, ENDPOINT_BANK_SINGLE);
+	ConfigSuccess &= Endpoint_ConfigureEndpoint(CDC1_NOTIFICATION_EPNUM, EP_TYPE_INTERRUPT, ENDPOINT_DIR_IN,
+	                                            CDC_NOTIFICATION_EPSIZE, ENDPOINT_BANK_SINGLE);
 #endif // ENABLE_JOYSTICK_SERIAL
 
 	/* Reset line encoding baud rates so that the host knows to send new values */
@@ -359,7 +359,7 @@ void HID_Task(void)
 	  return;
 
 	/* Select the Joystick Report Endpoint */
-	Endpoint_SelectEndpoint(ENDPOINT_DIR_IN | JOYSTICK_EPNUM);
+	Endpoint_SelectEndpoint(JOYSTICK_EPNUM);
 
 	/* Check to see if the host is ready for another packet */
 	if (Endpoint_IsINReady())
@@ -377,7 +377,7 @@ void HID_Task(void)
 		}
 
 	// Receive FFB data
-	Endpoint_SelectEndpoint(ENDPOINT_DIR_OUT | FFB_EPNUM);
+	Endpoint_SelectEndpoint(FFB_EPNUM);
 
 	if (Endpoint_IsOUTReceived())
 		{
@@ -507,7 +507,7 @@ void CDC1_Task(void)
 	FlushDebugBuffer();
 
 	/* Select the Serial Rx Endpoint */
-	Endpoint_SelectEndpoint(ENDPOINT_DIR_OUT | CDC1_RX_EPNUM);
+	Endpoint_SelectEndpoint(CDC1_RX_EPNUM);
 
 	char data[128];
 	uint16_t len = 0;

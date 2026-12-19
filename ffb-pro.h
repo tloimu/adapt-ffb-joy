@@ -74,7 +74,7 @@ typedef struct
 	uint8_t usb_attackLevel;
 	uint8_t usb_fadeLevel;
 	uint8_t range;			//Not varied for constant but simplifies use of common structure
-	int16_t usb_magnitude; //"magnitude" but has sign in PID
+	uint8_t usb_magnitude;
 	uint8_t usb_direction;
 	} FFP_Share_Constant;
 	
